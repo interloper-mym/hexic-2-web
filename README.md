@@ -77,6 +77,8 @@ Run `hexic2_leaderboard.sql` in a Supabase project, then change `SB` and `SBKEY`
 
 ## Known limits
 
+- Pages opened straight from Google Drive or Dropbox on a Chromebook get no browser storage. Saves then last only as long as the tab, so use Extras, Settings, Save file before closing it.
+- If the game runs slowly, turn off Smooth edges in Extras, Settings, Picture.
 - Online Battle connects the two players directly, so each can see the other's IP address.
 - There is no relay server, so some strict networks may not connect.
 - Online play has been tested with two copies on one PC, not yet between two homes.
