@@ -1,0 +1,3 @@
+// who loads an address: node xref.js <hex...>   (lis+addi / lis+lwz pairs)
+const{F,W,LO,HI}=require('./funcs.js');const T=new Set(process.argv.slice(2).map(x=>parseInt(x,16)));const fs=[...F.values()].filter(f=>!f.sub).sort((a,b)=>a.a-b.a);
+for(const f of fs){const r=new Map;for(let a=f.a;a<f.e;a+=4){const w=W(a),op=w>>>26,D=w>>>21&31,A=w>>>16&31,im=w<<16>>16;if(op===15&&A===0){r.set(D,(im<<16)>>>0)}else if((op===14||op>=32&&op<56)&&r.has(A)){const v=(r.get(A)+im)>>>0;if(T.has(v))console.log(v.toString(16),'at',a.toString(16),'in',f.a.toString(16),'op',op);if(op===14)r.set(D,v)}else if(op===24&&r.has(D)){const v=(r.get(D)|w&0xffff)>>>0;if(T.has(v))console.log(v.toString(16),'at',a.toString(16),'in',f.a.toString(16));r.set(A,v)}}}

@@ -1,0 +1,5 @@
+// all game data in one blob: [u32 header length][json][bytes]
+const fs=require('fs');const R=__dirname+'/..';const{IMP}=require('./funcs.js');const L=[],bl=[];let o=0;const add=(k,n,d)=>{L.push([k,n,o,d.length]);bl.push(d);o+=d.length};
+const skip=/\.(wma|xex)$/i;(function w(d,p){for(const f of fs.readdirSync(d,{withFileTypes:true}))if(f.isDirectory())w(d+'/'+f.name,p+f.name+'\\');else add('f',(p+f.name).toLowerCase(),skip.test(f.name)?Buffer.alloc(16):fs.readFileSync(d+'/'+f.name))})(R+'/x','');
+for(const f of fs.readdirSync(R+'/aud'))add('a',f.replace('.mp3','').replace(/^mus.*/,s=>s.toLowerCase()).replace(/^sfx.*/,s=>s.toLowerCase()),fs.readFileSync(R+'/aud/'+f));add('i','image',fs.readFileSync(R+'/re/hexic2.pe'));
+const h=Buffer.from(JSON.stringify({L,names:JSON.parse(fs.readFileSync(__dirname+'/impnames.json')),blocking:fs.readFileSync(__dirname+'/blocking.txt','utf8').split(/\s+/).filter(Boolean),vars:[...IMP].filter(([a,i])=>!i.thunk).map(([a,i])=>[a,i.lib+'.'+i.ord])}));const n=Buffer.alloc(4);n.writeUInt32LE(h.length);fs.writeFileSync(__dirname+'/game.pack',Buffer.concat([n,h,...bl]));console.log(L.length,o);

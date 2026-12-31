@@ -1,0 +1,1 @@
+await menu();await single(1);await W(1000);await tap('start');await W(1500);await tap('up');await tap('a');await W(1500);await tap('a');await W(5000);const R=[new Date().toString(),localStorage.getItem('hexic2port:content').slice(0,130),v0()];function v0(){return topScene().toString(16)}await tap('down');await tap('a');await W(3000);return R

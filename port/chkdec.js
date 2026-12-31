@@ -1,0 +1,5 @@
+const fs=require('fs'),{dec}=require('./dec.js');const s=fs.readFileSync(__dirname+'/../nx/repo/sdk/thirdparty/disasm/ppc-dis.c','latin1');let ok=0,bad=[];
+for(const m of s.matchAll(/^\{\s*"([^"]+)",\s*(X|XO|XOE|VX|VXA|VXR|XL|A|MD|MDS|DSO|XS)\s*\((\d+),\s*(\d+)(?:,\s*(\d+))?(?:,\s*(\d+))?\)[^\n]*?\},?\s*(PPC_INST_\w+)/gm)){let[,n,f,op,x,a,b]=m;op=+op;x=+x;a=+a||0;b=+b||0;if(![4,19,30,31,59,63,58,62].includes(op))continue;let w=op<<26;
+ if(f==='X'||f==='XL')w|=x<<1;else if(f==='XO')w|=x<<1|a<<10|b;else if(f==='VX'||f==='VXA')w|=x;else if(f==='VXR')w|=x|a<<10;else if(f==='A')w|=x<<1;else if(f==='MD')w|=x<<2;else if(f==='MDS')w|=x<<1;else if(f==='DSO')w|=x;else if(f==='XS')w|=x<<2;w>>>=0;const g=dec(w);if(!g)continue;
+ let e=n.replace(/^(\w+)\.$/,'$1');if(['andi','addic','andis','stwcx','stdcx'].includes(e))e=g;const al={rotldi:'rldicl',clrldi:'rldicl',rldic:'rldic',mr:'or',not:'nor',lvxl:'lvx',stvxl:'stvx',lvlxl:'lvlx',lvrxl:'lvrx',stvlxl:'stvlx',stvrxl:'stvrx'};e=al[e]||e;if(e===g)ok++;else bad.push(n+'->'+g+' '+w.toString(16))}
+console.log(ok,'same;',bad.length,'differ',bad.slice(0,80).join(' | '))

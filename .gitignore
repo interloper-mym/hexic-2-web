@@ -1,0 +1,20 @@
+# game files and anything made from them stay on your own PC
+/x/
+/aud/
+/hd/
+/re/*.pe
+/re/*.json
+/tools/*.json
+/port/*.pack
+/port/*.wasm
+/port/*.mp3
+/port/ach.json
+/port/pals.json
+/port/shaders.json
+/port/all.js
+/port/prof-*/
+/*.html
+!/shell.html
+*.xex
+*.xma
+*.wma
