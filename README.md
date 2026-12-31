@@ -4,7 +4,7 @@ Tools that turn your own copy of Hexic 2 (Xbox 360, XBLA) into one HTML file tha
 
 This is a port, not a remake. The original PowerPC game code is recompiled to WebAssembly, and this repo supplies what the console did around it: system calls, graphics, sound, input and online play.
 
-**The game is not in this repo.** There is no game code, art, sound or music here, and no ready-to-play file. You need your own copy.
+**Keep this repo private.** It holds the finished game (`Hexic 2.html`) and the original game files, art, sound and music, which belong to their owners. To play, download `Hexic 2.html` and open it in a browser.
 
 ## What the port adds
 
@@ -35,26 +35,15 @@ Online Battle connects the two players directly. Each player can see the other's
 
 ## Building
 
-These are working tools, not a one-click build. Some inputs must be made by hand from your own copy. You need Node.js and Python 3. The sound scripts use the `aud` module that comes with Blender.
-
-The addresses in the code are for the base game, without a title update.
-
-1. Unpack the XBLA package: `python tools/stfs.py <package> x`
-2. Put the decrypted, decompressed game image at `re/hexic2.pe`. No script or key for this step is included.
-3. In `re/`, run `python find.py`. It writes `pdata.json`.
-4. Convert the music and sounds in `x/Media/Audio` to MP3 files in `aud/`. `tools/conv.py` does this. `tools/full.py` makes better sound effects, but needs a `tools/frames.json` that you make yourself.
-5. Add these to `port/`:
-   - `pals.json`: run `node port/pals.js`
-   - `ach.json`: the achievement list, `[{"id","label","desc","img","score","flags"}]`
-   - `song.mp3`: any song, for the hidden menu
-6. Put eight MP3 files in `hd/mus/`, named `0.mp3` to `7.mp3`, for the extra music.
-7. Run:
+All inputs are included, so with Node.js you can rebuild the game from the repo folder:
 
 ```
 node port/recomp.js port/game.wasm
 node port/pack.js
 node port/build.js hexic2.html
 ```
+
+Only run the first two again if you change the recompiler or the game data. The addresses in the code are for the base game, without a title update.
 
 To use your own leaderboard, run `hexic2_leaderboard.sql` in a Supabase project, then change `SB` and `SBKEY` in `port/app.js`. Only use the publishable key there, never a secret key.
 

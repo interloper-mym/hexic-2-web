@@ -1,0 +1,949 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Hexic2Configuration
+    MusicVolume="0.5"
+    SoundEffectVolume="0.7"
+    ControlSensitivity="0.4"
+    EnableEditing="false"
+    ForceFullVersion="false"
+    CameraSwivel="0.3"    
+    EnableTutorials="false"
+    PaletteCount="7"
+    >
+
+    <Typeface Name="Arial Unicode MS" Locator="game:\media\xarialuni.ttf"/>
+    <!-- Note: the first typeface will be loaded as the default -->
+    <Typeface Name="Tw Cen MT Condense" Locator="game:\media\TCCM.ttf"/>
+
+    <Animation
+        CollapseDelay="3"
+        CollapseFlowerSpeed="60"
+        PlumeTime="90"
+        RotateTime="10"
+        RotatePause="3"
+        GamepieceRemovalTime="15"
+        JiggleLength="60"
+        LevelUpLength="150"
+        HintDelay="720"
+        FlowerHintDelay="420"
+        TimedBombTickInterval="60" TimedBombTickGracePeriod="30"
+        DropAcceleration="-0.025"
+        ZDropAcceleration="0.025"
+        ExplodeDelay="15"
+        ExplodeTime="45"
+        FillGameboardTime="30"
+        
+        LifeMeterExplodeTime="180"
+        BattleGameOverTime="300"
+        
+        GameOverExplodeDelay="4.0f"
+        GameOverDetachDelay="8.0f"
+        
+        LockingLerp="0.1"
+        SelectionLerp="0.05"
+        HighlightLerp="0.9"
+
+        OracleTransitionLerp="0.015625"
+
+        LifeMeterTransitionLerp="0.1"
+        PowerMeterTransitionLerp="0.025"
+        BattleClearAttackDetachDelay="2"
+    >
+        <GamepieceDisplacementField
+            LineRadialWaveSpeed="15.0"
+            LineRadialWaveEnergy="-0.3"
+            FlowerRadialWaveSpeed="16.0"
+            FlowerRadialWaveEnergy="-0.4"
+            BombExplodeRadialWaveSpeed="20.0"
+            BombExplodeRadialWaveEnergy="-0.7"
+            SpecialGamepieceExplodeRadialWaveSpeed="18.0"
+            SpecialGamepieceExplodeRadialWaveEnergy="-0.5"
+            LinePushWaveSpeed="13.0"
+            LinePushWaveEnergy="1.5"
+            >
+            <!-- GaussianParameters specifies the parameterization to the pre-computed Gaussian function
+                 Resolution indicates the number of sample points
+                 xWidth indicates the function domain; outside of the domain the result is clamped to zero
+                 a indicates the gaussian amplitude; this value must be positive.
+                 b indicates the center
+                 c indicates the sqrt(sigma) -->
+            <GaussianParameters Resolution="511" xWidth="6.0" a="1" b="0" c="2"/>
+        </GamepieceDisplacementField>
+    </Animation>
+
+    <Rendering
+        OpaquePass="true" 
+        TransparencyPass="true" 
+        XuiPass="true" 
+        TextPass="true" 
+        DiagnosticVisuals="false"
+        BackgroundRendering="true" 
+        
+        GlowPass="true" 
+        GlowBloomFactor="4.850003" GlowBrightness="1.15"        
+        
+        CursorHighlightPass="true"
+        CursorHighlightEnableGauss="true"
+        >
+        <BackgroundColor>0 0 0 1</BackgroundColor>
+    </Rendering>
+
+    <Marathon
+        Rows="8" Cols="11"
+        Spacing="1.9"
+        InitialYOffset="11.0"
+        
+        InputDelay="11"
+        
+        LineOfColorPiecesProducesMagicEye="true"
+        LineOfMagicEyesProducesStar="true"
+        LineOfStarsProducesRuby="true"
+        LineOfRubiesProducesBlackPearl="true"
+        LineOfBlackPearlsEnabled="true"
+
+        LineOfBlackPearlsEndsGame="true"
+
+        FlowerOfMagicEyesProducesTwoStars="true" 
+        FlowerOfStarsProducesTwoRubies="true" 
+        FlowerOfRubiesProducesTwoBlackPearls="true" 
+        
+        MagicEyeDetonationRadius="2" 
+        
+        RemoveAdjacentPiecesOnBonusCombo="true"
+        RemoveColorPiecesOnBombBonusCombo="true"
+        >
+        <Scoring BonusMultiplier="2" ClearLockedMultiplier="2">
+
+            <OnCombo Type="color" Score="10" ExtraTileBonus="5"/>
+            <OnCombo Type="bonus" Score="100" ExtraTileBonus="50"/>
+            <OnCombo Type="eye" Score="500" ExtraTileBonus="100"/>
+            <OnCombo Type="star" Score="2500" ExtraTileBonus="1000"/>
+            <OnCombo Type="ruby" Score="50000" ExtraTileBonus="20000"/>
+            <OnCombo Type="black-pearl" Score="100000" ExtraTileBonus="40000"/>
+
+            <OnExplode Type="color"		 Score="10"	/>
+            <OnExplode Type="bonus"		 Score="5"/>
+            <OnExplode Type="bomb"		 Score="50"/>
+            <OnExplode Type="eye"		 Score="100"/>
+            <OnExplode Type="star"		 Score="500"/>
+            <OnExplode Type="ruby"		 Score="5000"/>
+            <OnExplode Type="black-pearl" 	 Score="10000"/>
+
+            <OnLine Type="color" Score="50"/>
+            <OnLine Type="eye" Score="1000"/>
+            <OnLine Type="star" Score="5000"/>
+            <OnLine Type="ruby" Score="75000"/>
+            <OnLine Type="black-pearl" Score="500000"/>
+
+            <OnFlower Type="color" Score="1000">
+                <WithCenter Type="bonus" Bonus="25"/>
+                <WithCenter Type="eye" Bonus="100"/>
+                <WithCenter Type="star" Bonus="500"/>
+                <WithCenter Type="ruby" Bonus="750"/>
+                <WithCenter Type="black-pearl" Bonus="1000"/>
+            </OnFlower>
+
+            <OnFlower Type="bonus" Score="1000">
+                <WithCenter Type="eye" Bonus="100"/>
+                <WithCenter Type="star" Bonus="500"/>
+                <WithCenter Type="ruby" Bonus="750"/>
+                <WithCenter Type="black-pearl" Bonus="1000"/>
+            </OnFlower>
+
+            <OnFlower Type="eye" Score="2500">
+                <WithCenter Type="bonus" Bonus="250"/>
+                <WithCenter Type="star" Bonus="750"/>
+                <WithCenter Type="ruby" Bonus="1000"/>
+                <WithCenter Type="black-pearl" Bonus="1500"/>
+            </OnFlower>
+
+
+            <OnFlower Type="star" Score="10000">
+                <WithCenter Type="bonus" Bonus="1000"/>
+                <WithCenter Type="eye" Bonus="2500"/>
+                <WithCenter Type="ruby" Bonus="5000"/>
+                <WithCenter Type="black-pearl" Bonus="10000"/>
+            </OnFlower>
+
+            <OnFlower Type="ruby" Score="50000">
+                <WithCenter Type="bonus" Bonus="1000"/>
+                <WithCenter Type="eye" Bonus="5000"/>
+                <WithCenter Type="star" Bonus="25000"/>
+                <WithCenter Type="black-pearl" Bonus="50000"/>
+            </OnFlower>
+
+            <OnFlower Type="black-pearl" Score="1000000">
+                <WithCenter Type="bonus" Bonus="100000"/>
+                <WithCenter Type="eye" Bonus="250000"/>
+                <WithCenter Type="star" Bonus="500000"/>
+                <WithCenter Type="ruby" Bonus="1000000"/>
+            </OnFlower>
+        </Scoring>
+        <!--
+            Level entries are read in-order.  The lastmost <Level> element will be the last level
+                ColorCount : integer; the number of colors to drop
+                ComboCount : integer; the number of combos before the next level
+                ScoreMultiplier : float; self explanatory
+                BonusProbability : integer specifying the denomenator in a simply probability function; i.e. 15 means 1 in 15 chance of being a bonus piece
+                BombFrequency : integer specifying how often a bomb should be dropped.  i.e. 20 means every 20th gamepiece dropped will be a bomb
+                BombGracePeriod : integer; initial bomb on a level == BombFrequency+BombGracePeriod
+                BombTimer : integer specifying the number of moves for bombs on this level
+        -->
+
+      	<DifficultyLevel>
+            <Level ColorCount="4" ComboCount="40"  ScoreMultiplier="1.0" />
+            <Level ColorCount="4" ComboCount="50"  ScoreMultiplier="2.0" BonusProbability="0" />
+            <Level ColorCount="5" ComboCount="60"  ScoreMultiplier="3.0" BonusProbability="0" />
+            <Level ColorCount="5" ComboCount="70"  ScoreMultiplier="4.0" BonusProbability="0"  	BombFrequency="90" BombGracePeriod="40" BombTimer="12" />
+            <Level ColorCount="6" ComboCount="80"  ScoreMultiplier="5.0" BonusProbability="0"  	BombFrequency="80" BombGracePeriod="50" BombTimer="11" />
+            <Level ColorCount="6" ComboCount="90"  ScoreMultiplier="6.0" BonusProbability="0"  	BombFrequency="70" BombGracePeriod="45" BombTimer="10" />
+            <Level ColorCount="7" ComboCount="100" ScoreMultiplier="7.0" BonusProbability="0"  	BombFrequency="60" BombGracePeriod="40" BombTimer="9" />
+            <Level ColorCount="7" ComboCount="0"   ScoreMultiplier="8.0" BonusProbability="0"  	BombFrequency="50" BombGracePeriod="35" BombTimer="7" />
+        </DifficultyLevel>
+        <DifficultyLevel>
+            <Level ColorCount="5" ComboCount="40"  ScoreMultiplier="2.0" />
+            <Level ColorCount="5" ComboCount="50"  ScoreMultiplier="3.5"  BonusProbability="0" />
+            <Level ColorCount="5" ComboCount="60"  ScoreMultiplier="5.0"  BonusProbability="0"  BombFrequency="70" BombGracePeriod="45" BombTimer="10" />
+            <Level ColorCount="6" ComboCount="70"  ScoreMultiplier="6.5"  BonusProbability="0"  BombFrequency="65" BombGracePeriod="45" BombTimer="9" />
+            <Level ColorCount="6" ComboCount="80"  ScoreMultiplier="8.0"  BonusProbability="0"  BombFrequency="60" BombGracePeriod="45" BombTimer="8" />
+            <Level ColorCount="6" ComboCount="90"  ScoreMultiplier="9.5"  BonusProbability="0" 	BombFrequency="55" BombGracePeriod="40" BombTimer="7" />
+            <Level ColorCount="7" ComboCount="100" ScoreMultiplier="11.0" BonusProbability="0" 	BombFrequency="50" BombGracePeriod="35" BombTimer="6" />
+            <Level ColorCount="7" ComboCount="0"   ScoreMultiplier="12.5" BonusProbability="0" 	BombFrequency="45" BombGracePeriod="30" BombTimer="5" />
+        </DifficultyLevel>
+        <DifficultyLevel>
+            <Level ColorCount="6" ComboCount="40"  ScoreMultiplier="4.0" />
+            <Level ColorCount="6" ComboCount="50"  ScoreMultiplier="6.0"  BonusProbability="0"	BombFrequency="70" BombGracePeriod="40" BombTimer="9" />
+            <Level ColorCount="6" ComboCount="60"  ScoreMultiplier="8.0"  BonusProbability="0" 	BombFrequency="65" BombGracePeriod="40" BombTimer="8" />
+            <Level ColorCount="6" ComboCount="70"  ScoreMultiplier="10.0" BonusProbability="0"  BombFrequency="60" BombGracePeriod="35" BombTimer="7" />
+            <Level ColorCount="7" ComboCount="80"  ScoreMultiplier="12.0" BonusProbability="0"  BombFrequency="55" BombGracePeriod="35" BombTimer="7" />
+            <Level ColorCount="7" ComboCount="90"  ScoreMultiplier="14.0" BonusProbability="0"  BombFrequency="50" BombGracePeriod="30" BombTimer="6" />
+            <Level ColorCount="7" ComboCount="100" ScoreMultiplier="16.0" BonusProbability="0"  BombFrequency="45" BombGracePeriod="30" BombTimer="5" />
+            <Level ColorCount="7" ComboCount="0"   ScoreMultiplier="18.0" BonusProbability="0"  BombFrequency="40" BombGracePeriod="25" BombTimer="4" />
+        </DifficultyLevel>
+
+
+    </Marathon>
+
+
+
+
+    <Timed
+        Rows="8" Cols="11"
+        Spacing="1.9"
+        InitialYOffset="11.0"
+        
+        InputDelay="11"
+        LineOfColorPiecesProducesMagicEye="true"
+        LineOfMagicEyesProducesStar="true"
+        LineOfStarsProducesRuby="true"
+        LineOfRubiesProducesBlackPearl="true"
+        LineOfBlackPearlsEnabled="true"
+
+        LineOfBlackPearlsEndsGame="true"
+
+        FlowerOfMagicEyesProducesTwoStars="true" 
+        FlowerOfStarsProducesTwoRubies="true" 
+        FlowerOfRubiesProducesTwoBlackPearls="true" 
+        
+        MagicEyeDetonationRadius="2" 
+        
+        RemoveAdjacentPiecesOnBonusCombo="true"
+        RemoveColorPiecesOnBombBonusCombo="true"
+        >
+
+        <Scoring BonusMultiplier="2" ClearLockedMultiplier="2">
+
+
+            <OnCombo Type="color" Score="10" ExtraTileBonus="5"/>
+            <OnCombo Type="bonus" Score="100" ExtraTileBonus="50"/>
+            <OnCombo Type="eye" Score="500" ExtraTileBonus="100"/>
+            <OnCombo Type="star" Score="2500" ExtraTileBonus="1000"/>
+            <OnCombo Type="ruby" Score="50000" ExtraTileBonus="20000"/>
+            <OnCombo Type="black-pearl" Score="100000" ExtraTileBonus="40000"/>
+
+            <OnExplode Type="color"		 Score="10"	/>
+            <OnExplode Type="bonus"		 Score="5"/>
+            <OnExplode Type="bomb"		 Score="50"/>
+            <OnExplode Type="eye"		 Score="100"/>
+            <OnExplode Type="star"		 Score="500"/>
+            <OnExplode Type="ruby"		 Score="5000"/>
+            <OnExplode Type="black-pearl" 	 Score="10000"/>
+
+            <OnLine Type="color" 		Score="50"/>
+            <OnLine Type="eye" 			Score="1000"/>
+            <OnLine Type="star" 		Score="5000"/>
+            <OnLine Type="ruby" 		Score="75000"/>
+            <OnLine Type="black-pearl" 		Score="500000"/>
+
+
+            <OnFlower Type="color" 		Score="1000">
+                <WithCenter Type="bonus" 	Bonus="25"/>
+                <WithCenter Type="eye" 		Bonus="100"/>
+                <WithCenter Type="star" 	Bonus="500"/>
+                <WithCenter Type="ruby" 	Bonus="750"/>
+                <WithCenter Type="black-pearl" 	Bonus="1000"/>
+            </OnFlower>
+
+            <OnFlower Type="bonus" 		Score="1000">
+                <WithCenter Type="eye" 		Bonus="100"/>
+                <WithCenter Type="star" 	Bonus="500"/>
+                <WithCenter Type="ruby" 	Bonus="750"/>
+                <WithCenter Type="black-pearl" 	Bonus="1000"/>
+            </OnFlower>
+
+            <OnFlower Type="eye" 		Score="2500">
+                <WithCenter Type="bonus" 	Bonus="250"/>
+                <WithCenter Type="star" 	Bonus="750"/>
+                <WithCenter Type="ruby" 	Bonus="1000"/>
+                <WithCenter Type="black-pearl" 	Bonus="1500"/>
+            </OnFlower>
+
+
+            <OnFlower Type="star" 		Score="10000">
+                <WithCenter Type="bonus" 	Bonus="1000"/>
+                <WithCenter Type="eye" 		Bonus="2500"/>
+                <WithCenter Type="ruby" 	Bonus="5000"/>
+                <WithCenter Type="black-pearl" 	Bonus="10000"/>
+            </OnFlower>
+
+            <OnFlower Type="ruby" 		Score="50000">
+                <WithCenter Type="bonus" 	Bonus="1000"/>
+                <WithCenter Type="eye" 		Bonus="5000"/>
+                <WithCenter Type="star" 	Bonus="25000"/>
+                <WithCenter Type="black-pearl" 	Bonus="50000"/>
+            </OnFlower>
+
+            <OnFlower Type="black-pearl" 	Score="1000000">
+                <WithCenter Type="bonus" 	Bonus="100000"/>
+                <WithCenter Type="eye" 		Bonus="250000"/>
+                <WithCenter Type="star" 	Bonus="500000"/>
+                <WithCenter Type="ruby" 	Bonus="1000000"/>
+            </OnFlower>
+        </Scoring>
+
+
+     	<DifficultyLevel>
+            <Level ColorCount="4" ComboCount="40"  ScoreMultiplier="1.0" />
+            <Level ColorCount="4" ComboCount="50"  ScoreMultiplier="2.0" BonusProbability="0" />
+            <Level ColorCount="5" ComboCount="60"  ScoreMultiplier="3.0" BonusProbability="0" />
+            <Level ColorCount="5" ComboCount="70"  ScoreMultiplier="4.0" BonusProbability="0"  	BombFrequency="90" BombGracePeriod="40" BombTimer="12" />
+            <Level ColorCount="6" ComboCount="80"  ScoreMultiplier="5.0" BonusProbability="0"  	BombFrequency="80" BombGracePeriod="50" BombTimer="11" />
+            <Level ColorCount="6" ComboCount="90"  ScoreMultiplier="6.0" BonusProbability="0"  	BombFrequency="70" BombGracePeriod="45" BombTimer="10" />
+            <Level ColorCount="7" ComboCount="100" ScoreMultiplier="7.0" BonusProbability="0"  	BombFrequency="60" BombGracePeriod="40" BombTimer="9" />
+            <Level ColorCount="7" ComboCount="0"   ScoreMultiplier="8.0" BonusProbability="0"  	BombFrequency="50" BombGracePeriod="35" BombTimer="7" />
+        </DifficultyLevel>
+        <DifficultyLevel>
+            <Level ColorCount="5" ComboCount="40"  ScoreMultiplier="2.0" />
+            <Level ColorCount="5" ComboCount="50"  ScoreMultiplier="3.5"  BonusProbability="0" />
+            <Level ColorCount="5" ComboCount="60"  ScoreMultiplier="5.0"  BonusProbability="0"  BombFrequency="70" BombGracePeriod="45" BombTimer="10" />
+            <Level ColorCount="6" ComboCount="70"  ScoreMultiplier="6.5"  BonusProbability="0"  BombFrequency="65" BombGracePeriod="45" BombTimer="9" />
+            <Level ColorCount="6" ComboCount="80"  ScoreMultiplier="8.0"  BonusProbability="0"  BombFrequency="60" BombGracePeriod="45" BombTimer="8" />
+            <Level ColorCount="6" ComboCount="90"  ScoreMultiplier="9.5"  BonusProbability="0" 	BombFrequency="55" BombGracePeriod="40" BombTimer="7" />
+            <Level ColorCount="7" ComboCount="100" ScoreMultiplier="11.0" BonusProbability="0" 	BombFrequency="50" BombGracePeriod="35" BombTimer="6" />
+            <Level ColorCount="7" ComboCount="0"   ScoreMultiplier="12.5" BonusProbability="0" 	BombFrequency="45" BombGracePeriod="30" BombTimer="5" />
+        </DifficultyLevel>
+        <DifficultyLevel>
+            <Level ColorCount="6" ComboCount="40"  ScoreMultiplier="4.0" />
+            <Level ColorCount="6" ComboCount="50"  ScoreMultiplier="6.0"  BonusProbability="0"	BombFrequency="70" BombGracePeriod="40" BombTimer="9" />
+            <Level ColorCount="6" ComboCount="60"  ScoreMultiplier="8.0"  BonusProbability="0" 	BombFrequency="65" BombGracePeriod="40" BombTimer="8" />
+            <Level ColorCount="6" ComboCount="70"  ScoreMultiplier="10.0" BonusProbability="0"  BombFrequency="60" BombGracePeriod="35" BombTimer="7" />
+            <Level ColorCount="7" ComboCount="80"  ScoreMultiplier="12.0" BonusProbability="0"  BombFrequency="55" BombGracePeriod="35" BombTimer="7" />
+            <Level ColorCount="7" ComboCount="90"  ScoreMultiplier="14.0" BonusProbability="0"  BombFrequency="50" BombGracePeriod="30" BombTimer="6" />
+            <Level ColorCount="7" ComboCount="100" ScoreMultiplier="16.0" BonusProbability="0"  BombFrequency="45" BombGracePeriod="30" BombTimer="5" />
+            <Level ColorCount="7" ComboCount="0"   ScoreMultiplier="18.0" BonusProbability="0"  BombFrequency="40" BombGracePeriod="25" BombTimer="4" />
+        </DifficultyLevel>
+
+
+
+        <Timing InitialTime="60000 45000 30000" BonusMultiplier="1" ClearLockedMultiplier="2">
+            <!--Times are in Microseconds (notice, same layout as scoring table-->
+
+            <OnCombo Type="color" 	Score="1500"  ExtraTileBonus="500"/>
+            <OnCombo Type="bonus" 	Score="0"     ExtraTileBonus="0"/>
+            <OnCombo Type="eye"   	Score="7500"  ExtraTileBonus="2500"/>
+            <OnCombo Type="star"  	Score="10000" ExtraTileBonus="5000"/>
+            <OnCombo Type="ruby"  	Score="30000" ExtraTileBonus="15000"/>
+            <OnCombo Type="black-pearl" Score="60000" ExtraTileBonus="30000"/>
+
+            <OnExplode Type="color"		Score="500"	/>
+            <OnExplode Type="bonus"		Score="0"/>
+            <OnExplode Type="bomb"		Score="2000"/>
+            <OnExplode Type="eye"		Score="3000"/>
+            <OnExplode Type="star"		Score="10000"/>
+            <OnExplode Type="ruby"		Score="20000"/>
+            <OnExplode Type="black-pearl" 	Score="30000"/>
+
+            <OnLine Type="color" 		Score="10000"/>
+            <OnLine Type="eye" 			Score="20000"/>
+            <OnLine Type="Star" 		Score="60000"/>
+            <OnLine Type="ruby" 		Score="180000"/>
+            <OnLine Type="black-pearl" 		Score="360000"/>
+
+            <OnFlower Type="color" 		Score="15000">
+                <WithCenter Type="bonus" 	Bonus="0"/>
+                <WithCenter Type="eye" 		Bonus="5000"/>
+                <WithCenter Type="star" 	Bonus="10000"/>
+                <WithCenter Type="ruby" 	Bonus="20000"/>
+                <WithCenter Type="black-pearl" 	Bonus="30000"/>
+            </OnFlower>
+
+            <OnFlower Type="bonus" 		Score="0">
+                <WithCenter Type="eye" 		Bonus="0"/>
+                <WithCenter Type="star" 	Bonus="0"/>
+                <WithCenter Type="ruby" 	Bonus="0"/>
+                <WithCenter Type="black-pearl" 	Bonus="0"/>
+            </OnFlower>
+
+            <OnFlower Type="eye" 		Score="20000">
+                <WithCenter Type="bonus" 	Bonus="0"/>
+                <WithCenter Type="star" 	Bonus="10000"/>
+                <WithCenter Type="ruby" 	Bonus="20000"/>
+                <WithCenter Type="black-pearl" 	Bonus="30000"/>
+            </OnFlower>
+
+            <OnFlower Type="star" 		Score="30000">
+                <WithCenter Type="bonus" 	Bonus="0"/>
+                <WithCenter Type="eye" 		Bonus="5000"/>
+                <WithCenter Type="ruby" 	Bonus="20000"/>
+                <WithCenter Type="black-pearl" 	Bonus="30000"/>
+            </OnFlower>
+
+            <OnFlower Type="ruby" 		Score="240000">
+                <WithCenter Type="bonus" 	Bonus="0"/>
+                <WithCenter Type="eye" 		Bonus="5000"/>
+                <WithCenter Type="star" 	Bonus="10000"/>
+                <WithCenter Type="black-pearl" 	Bonus="30000"/>
+            </OnFlower>
+
+            <OnFlower Type="black-pearl" 	Score="360000">
+                <WithCenter Type="bonus" 	Bonus="0"/>
+                <WithCenter Type="eye" 		Bonus="5000"/>
+                <WithCenter Type="star" 	Bonus="10000"/>
+                <WithCenter Type="ruby" 	Bonus="20000"/>
+            </OnFlower>
+        </Timing>
+
+    </Timed>
+
+    <Survival
+        Rows="8" Cols="11"
+        Spacing="1.9"
+        InitialYOffset="11.0"
+        
+        AllowFlowerWithEmptyCenter="true" 
+        TimeForScoringEmptyCells="4" 
+        
+        InputDelay="11"
+        >
+
+        <DifficultyLevel>
+            <Level ColorCount="4" ScoreMultiplier="1.0" />
+            <Level ColorCount="4" ScoreMultiplier="1.5" />
+            <Level ColorCount="4" ScoreMultiplier="2.0" />
+            <Level ColorCount="4" ScoreMultiplier="2.5" />
+            <Level ColorCount="4" ScoreMultiplier="3.0" />
+            <Level ColorCount="4" ScoreMultiplier="3.5" />
+            <Level ColorCount="4" ScoreMultiplier="4.0" />
+            <Level ColorCount="4" ScoreMultiplier="4.5" />
+            <Level ColorCount="4" ScoreMultiplier="5.0" />
+            <Level ColorCount="4" ScoreMultiplier="5.5" />
+
+            <Level ColorCount="4" ScoreMultiplier="6.0" />
+            <Level ColorCount="4" ScoreMultiplier="6.5" />
+            <Level ColorCount="4" ScoreMultiplier="7.0" />
+            <Level ColorCount="4" ScoreMultiplier="7.5" />
+            <Level ColorCount="4" ScoreMultiplier="8.0" />
+            <Level ColorCount="4" ScoreMultiplier="8.5" />
+            <Level ColorCount="4" ScoreMultiplier="9.0" />
+            <Level ColorCount="4" ScoreMultiplier="9.5" />
+            <Level ColorCount="4" ScoreMultiplier="10.0" />
+            <Level ColorCount="4" ScoreMultiplier="10.5" />
+
+            <Level ColorCount="4" ScoreMultiplier="11.0" />
+            <Level ColorCount="4" ScoreMultiplier="11.5" />
+            <Level ColorCount="4" ScoreMultiplier="12.0" />
+            <Level ColorCount="4" ScoreMultiplier="12.5" />
+            <Level ColorCount="4" ScoreMultiplier="13.0" />
+            <Level ColorCount="5" ScoreMultiplier="14.0" />
+            <Level ColorCount="5" ScoreMultiplier="15.0" />
+            <Level ColorCount="5" ScoreMultiplier="16.0" />
+            <Level ColorCount="5" ScoreMultiplier="17.0" />
+            <Level ColorCount="5" ScoreMultiplier="18.0" />
+
+            <Level ColorCount="5" ScoreMultiplier="19.0" />
+            <Level ColorCount="5" ScoreMultiplier="20.0" />
+            <Level ColorCount="5" ScoreMultiplier="21.0" />
+            <Level ColorCount="5" ScoreMultiplier="22.0" />
+            <Level ColorCount="5" ScoreMultiplier="23.0" />
+            <Level ColorCount="5" ScoreMultiplier="24.0" />
+            <Level ColorCount="5" ScoreMultiplier="25.0" />
+            <Level ColorCount="5" ScoreMultiplier="26.0" />
+            <Level ColorCount="5" ScoreMultiplier="27.0" />
+            <Level ColorCount="5" ScoreMultiplier="28.0" />
+
+	    <Level ColorCount="5" ScoreMultiplier="29.0" />
+            <Level ColorCount="5" ScoreMultiplier="30.0" />
+            <Level ColorCount="5" ScoreMultiplier="31.0" />
+            <Level ColorCount="5" ScoreMultiplier="32.0" />
+            <Level ColorCount="5" ScoreMultiplier="33.0" />
+            <Level ColorCount="5" ScoreMultiplier="34.0" />
+            <Level ColorCount="5" ScoreMultiplier="35.0" />
+            <Level ColorCount="5" ScoreMultiplier="36.0" />
+            <Level ColorCount="5" ScoreMultiplier="37.0" />
+            <Level ColorCount="5" ScoreMultiplier="38.0" />
+        </DifficultyLevel>
+        <DifficultyLevel>
+            <Level ColorCount="4" ScoreMultiplier="1.0" />
+            <Level ColorCount="4" ScoreMultiplier="1.5" />
+            <Level ColorCount="4" ScoreMultiplier="2.0" />
+            <Level ColorCount="4" ScoreMultiplier="2.5" />
+            <Level ColorCount="4" ScoreMultiplier="3.0" />
+            <Level ColorCount="4" ScoreMultiplier="3.5" />
+            <Level ColorCount="4" ScoreMultiplier="4.0" />
+            <Level ColorCount="4" ScoreMultiplier="4.5" />
+            <Level ColorCount="4" ScoreMultiplier="5.0" />
+            <Level ColorCount="4" ScoreMultiplier="5.5" />
+
+            <Level ColorCount="4" ScoreMultiplier="6.0" />
+            <Level ColorCount="4" ScoreMultiplier="6.5" />
+            <Level ColorCount="4" ScoreMultiplier="7.0" />
+            <Level ColorCount="4" ScoreMultiplier="7.5" />
+            <Level ColorCount="4" ScoreMultiplier="8.0" />
+            <Level ColorCount="5" ScoreMultiplier="9.0" />
+            <Level ColorCount="5" ScoreMultiplier="10.0" />
+            <Level ColorCount="5" ScoreMultiplier="11.0" />
+            <Level ColorCount="5" ScoreMultiplier="12.0" />
+            <Level ColorCount="5" ScoreMultiplier="13.0" />
+
+            <Level ColorCount="5" ScoreMultiplier="14.0" />
+            <Level ColorCount="5" ScoreMultiplier="15.0" />
+            <Level ColorCount="5" ScoreMultiplier="16.0" />
+            <Level ColorCount="5" ScoreMultiplier="17.0" />
+            <Level ColorCount="5" ScoreMultiplier="18.0" />
+            <Level ColorCount="5" ScoreMultiplier="19.0" />
+            <Level ColorCount="5" ScoreMultiplier="20.0" />
+            <Level ColorCount="5" ScoreMultiplier="21.0" />
+            <Level ColorCount="5" ScoreMultiplier="22.0" />
+            <Level ColorCount="5" ScoreMultiplier="23.0" />
+
+            <Level ColorCount="6" ScoreMultiplier="24.5" />
+            <Level ColorCount="6" ScoreMultiplier="26.0" />
+            <Level ColorCount="6" ScoreMultiplier="27.5" />
+            <Level ColorCount="6" ScoreMultiplier="29.0" />
+            <Level ColorCount="6" ScoreMultiplier="30.5" />
+            <Level ColorCount="6" ScoreMultiplier="32.0" />
+            <Level ColorCount="6" ScoreMultiplier="33.5" />
+            <Level ColorCount="6" ScoreMultiplier="35.0" />
+            <Level ColorCount="6" ScoreMultiplier="36.5" />
+            <Level ColorCount="6" ScoreMultiplier="38.0" />
+
+	    <Level ColorCount="6" ScoreMultiplier="39.5" />
+            <Level ColorCount="6" ScoreMultiplier="41.0" />
+            <Level ColorCount="6" ScoreMultiplier="42.5" />
+            <Level ColorCount="6" ScoreMultiplier="43.5" />
+            <Level ColorCount="6" ScoreMultiplier="45.0" />
+            <Level ColorCount="7" ScoreMultiplier="47.0" />
+            <Level ColorCount="7" ScoreMultiplier="49.0" />
+            <Level ColorCount="7" ScoreMultiplier="51.0" />
+            <Level ColorCount="7" ScoreMultiplier="53.0" />
+            <Level ColorCount="7" ScoreMultiplier="55.0" />
+        </DifficultyLevel>
+        <DifficultyLevel>
+            <Level ColorCount="5" ScoreMultiplier="2.0" />
+            <Level ColorCount="5" ScoreMultiplier="3.0" />
+            <Level ColorCount="5" ScoreMultiplier="4.0" />
+            <Level ColorCount="5" ScoreMultiplier="5.0" />
+            <Level ColorCount="5" ScoreMultiplier="6.0" />
+            <Level ColorCount="5" ScoreMultiplier="7.0" />
+            <Level ColorCount="5" ScoreMultiplier="8.0" />
+            <Level ColorCount="5" ScoreMultiplier="9.0" />
+            <Level ColorCount="5" ScoreMultiplier="10.0" />
+            <Level ColorCount="5" ScoreMultiplier="11.0" />
+
+            <Level ColorCount="5" ScoreMultiplier="12.0" />
+            <Level ColorCount="5" ScoreMultiplier="13.0" />
+            <Level ColorCount="5" ScoreMultiplier="14.0" />
+            <Level ColorCount="5" ScoreMultiplier="15.0" />
+            <Level ColorCount="5" ScoreMultiplier="16.0" />
+            <Level ColorCount="5" ScoreMultiplier="17.0" />
+            <Level ColorCount="5" ScoreMultiplier="18.0" />
+            <Level ColorCount="5" ScoreMultiplier="19.0" />
+            <Level ColorCount="5" ScoreMultiplier="20.0" />
+            <Level ColorCount="5" ScoreMultiplier="21.0" />
+
+            <Level ColorCount="6" ScoreMultiplier="22.5" />
+            <Level ColorCount="6" ScoreMultiplier="24.0" />
+            <Level ColorCount="6" ScoreMultiplier="25.5" />
+            <Level ColorCount="6" ScoreMultiplier="27.0" />
+            <Level ColorCount="6" ScoreMultiplier="28.5" />
+            <Level ColorCount="6" ScoreMultiplier="30.0" />
+            <Level ColorCount="6" ScoreMultiplier="31.5" />
+            <Level ColorCount="6" ScoreMultiplier="33.0" />
+            <Level ColorCount="6" ScoreMultiplier="34.5" />
+            <Level ColorCount="6" ScoreMultiplier="36.0" />
+
+            <Level ColorCount="6" ScoreMultiplier="37.5" />
+            <Level ColorCount="6" ScoreMultiplier="39.0" />
+            <Level ColorCount="6" ScoreMultiplier="40.5" />
+            <Level ColorCount="6" ScoreMultiplier="42.0" />
+            <Level ColorCount="6" ScoreMultiplier="43.5" />
+            <Level ColorCount="6" ScoreMultiplier="45.0" />
+            <Level ColorCount="6" ScoreMultiplier="46.5" />
+            <Level ColorCount="6" ScoreMultiplier="48.0" />
+            <Level ColorCount="6" ScoreMultiplier="49.5" />
+            <Level ColorCount="6" ScoreMultiplier="51.0" />
+
+	    <Level ColorCount="7" ScoreMultiplier="53.0" />
+            <Level ColorCount="7" ScoreMultiplier="55.0" />
+            <Level ColorCount="7" ScoreMultiplier="57.0" />
+            <Level ColorCount="7" ScoreMultiplier="59.0" />
+            <Level ColorCount="7" ScoreMultiplier="61.0" />
+            <Level ColorCount="7" ScoreMultiplier="63.0" />
+            <Level ColorCount="7" ScoreMultiplier="65.0" />
+            <Level ColorCount="7" ScoreMultiplier="67.0" />
+            <Level ColorCount="7" ScoreMultiplier="69.0" />
+            <Level ColorCount="7" ScoreMultiplier="71.0" />
+        </DifficultyLevel>
+
+        <Scoring BonusMultiplier="2"
+                 EmptySpaceBonus="10"
+                 EmptyBoardBonus="10000"
+                 ClearLockedMultiplier="2">
+
+            <OnCombo Type="color" 	Score="5" ExtraTileBonus="5"/>
+            <OnCombo Type="bonus" 	Score="100" ExtraTileBonus="50"/>
+            <OnCombo Type="eye" 	Score="500" ExtraTileBonus="100"/>
+            <OnCombo Type="star" 	Score="2500" ExtraTileBonus="1000"/>
+            <OnCombo Type="ruby" 	Score="50000" ExtraTileBonus="20000"/>
+            <OnCombo Type="black-pearl" Score="100000" ExtraTileBonus="40000"/>
+
+            <OnExplode Type="color"		Score="5"	/>
+            <OnExplode Type="bonus"		Score="5"/>
+            <OnExplode Type="bomb"		Score="10"/>
+            <OnExplode Type="eye"		Score="25"/>
+            <OnExplode Type="star"		Score="50"/>
+            <OnExplode Type="ruby"		Score="250"/>
+            <OnExplode Type="black-pearl" 	Score="500"/>
+
+            <OnLine Type="color" Score="100"/>
+
+            <OnFlower Type="color" 		Score="1000">
+                <WithCenter Type="bonus" 	Bonus="25"/>
+                <WithCenter Type="eye" 		Bonus="100"/>
+                <WithCenter Type="star" 	Bonus="500"/>
+                <WithCenter Type="ruby" 	Bonus="750"/>
+                <WithCenter Type="black-pearl" 	Bonus="1000"/>
+            </OnFlower>
+
+            <OnFlower Type="bonus" 		Score="1000">
+                <WithCenter Type="eye" 		Bonus="100"/>
+                <WithCenter Type="star" 	Bonus="500"/>
+                <WithCenter Type="ruby" 	Bonus="750"/>
+                <WithCenter Type="black-pearl" 	Bonus="1000"/>
+            </OnFlower>
+
+            <OnFlower Type="eye" 		Score="2500">
+                <WithCenter Type="bonus" 	Bonus="250"/>
+                <WithCenter Type="star" 	Bonus="750"/>
+                <WithCenter Type="ruby" 	Bonus="1000"/>
+                <WithCenter Type="black-pearl" 	Bonus="1500"/>
+            </OnFlower>
+
+
+            <OnFlower Type="star" 		Score="10000">
+                <WithCenter Type="bonus" 	Bonus="1000"/>
+                <WithCenter Type="eye" 		Bonus="2500"/>
+                <WithCenter Type="ruby" 	Bonus="5000"/>
+                <WithCenter Type="black-pearl" 	Bonus="10000"/>
+            </OnFlower>
+
+            <OnFlower Type="ruby" 		Score="50000">
+                <WithCenter Type="bonus" 	Bonus="1000"/>
+                <WithCenter Type="eye" 		Bonus="5000"/>
+                <WithCenter Type="star" 	Bonus="25000"/>
+                <WithCenter Type="black-pearl" 	Bonus="50000"/>
+            </OnFlower>
+
+            <OnFlower Type="black-pearl" 	Score="1000000">
+                <WithCenter Type="bonus" 	Bonus="100000"/>
+                <WithCenter Type="eye" 		Bonus="250000"/>
+                <WithCenter Type="star" 	Bonus="500000"/>
+                <WithCenter Type="ruby" 	Bonus="1000000"/>
+            </OnFlower>
+        </Scoring>
+    </Survival>
+
+    <Puzzle
+        Rows="8" Cols="11"
+        Spacing="1.9"
+        InitialYOffset="11.0"
+        
+        InputDelay="11"
+        
+        ShowIndexes="true"
+        />
+
+
+    <Cooperative
+        Rows="8" Cols="20"
+        Spacing="1.9"
+        InitialYOffset="11.0"
+        
+        InputDelay="11"
+        />
+
+
+    <Battle
+        Rows="8" Cols="19"
+        Spacing="1.9"
+        InitialYOffset="11.0"
+        CenterlineMin="3" CenterlineMax="15"
+        
+        InputDelay="11"
+        
+        DisableColorWhenPowerMeterIsFull="true"
+    
+        LineOfColorPiecesProducesMagicEye="true"
+        LineOfMagicEyesProducesStar="true"
+        LineOfStarsProducesRuby="true"
+        LineOfRubiesProducesBlackPearl="true"
+
+        FlowerOfMagicEyesProducesTwoStars="true" 
+        FlowerOfStarsProducesTwoRubies="true" 
+        FlowerOfRubiesProducesTwoBlackPearls="true" 
+        
+        MagicEyeDetonationRadius="2" 
+        
+        RemoveAdjacentPiecesOnBonusCombo="true"
+        RemoveColorPiecesOnBombBonusCombo="true"
+        
+        ShowIndexes="false"
+        ShowScorePlumes="false" 
+        
+        EnableLines="t"
+        
+        MeltLength="180"
+        ShuffleTime="60"
+        FadeInterval="30">
+
+        <Scoring BonusMultiplier="2" MaxScore="10000" MaxPower="1200" OnBombExplode="1000" OnPlayerReset="1500" ClearLockedMultiplier="1">
+            <OnCombo Type="color"		Score="20"		ExtraTileBonus="20"/>
+            <OnCombo Type="bonus"		Score="50"		ExtraTileBonus="25"/>
+            <OnCombo Type="eye"			Score="250"		ExtraTileBonus="100"/>
+            <OnCombo Type="star"		Score="1000"		ExtraTileBonus="400"/>
+            <OnCombo Type="ruby"		Score="2500"		ExtraTileBonus="1000"/>
+            <OnCombo Type="black-pearl"		Score="5000"		ExtraTileBonus="2000"/>
+
+            <OnLine Type="color" Score="80"/>
+            <OnLine Type="eye" Score="500"/>
+            <OnLine Type="Star" Score="1000"/>
+            <OnLine Type="ruby" Score="3000"/>
+            <OnLine Type="black-pearl" Score="5000"/>
+
+            <OnExplode Type="color"		Score="5"	/>
+            <OnExplode Type="bonus"		Score="5"/>
+            <OnExplode Type="bomb"		Score="20"/>
+            <OnExplode Type="eye"		Score="25"/>
+            <OnExplode Type="star"		Score="50"/>
+            <OnExplode Type="ruby"		Score="250"/>
+            <OnExplode Type="black-pearl" 	Score="500"/>
+
+            <OnFlower Type="color"		Score="400">
+                <WithCenter Type="bonus"	Bonus="25"/>
+                <WithCenter Type="eye"		Bonus="50"/>
+                <WithCenter Type="star"		Bonus="150"/>
+                <WithCenter Type="ruby"		Bonus="250"/>
+                <WithCenter Type="black-pearl"	Bonus="500"/>
+            </OnFlower>
+
+            <OnFlower Type="bonus"			Score="1000">
+                <WithCenter Type="eye"			Bonus="100"/>
+                <WithCenter Type="star"			Bonus="500"/>
+                <WithCenter Type="ruby"			Bonus="750"/>
+                <WithCenter Type="black-pearl"		Bonus="1000"/>
+            </OnFlower>
+
+            <OnFlower Type="eye"			Score="1000">
+                <WithCenter Type="bonus"		Bonus="250"/>
+                <WithCenter Type="star"			Bonus="750"/>
+                <WithCenter Type="ruby"			Bonus="1000"/>
+                <WithCenter Type="black-pearl"		Bonus="1500"/>
+            </OnFlower>
+
+            <OnFlower Type="star" Score="4000">
+                <WithCenter Type="bonus" Bonus="1000"/>
+                <WithCenter Type="eye" Bonus="1000"/>
+                <WithCenter Type="ruby" Bonus="5000"/>
+                <WithCenter Type="black-pearl" Bonus="10000"/>
+            </OnFlower>
+
+            <OnFlower Type="ruby" Score="50000">
+                <WithCenter Type="bonus" Bonus="1000"/>
+                <WithCenter Type="eye" Bonus="5000"/>
+                <WithCenter Type="star" Bonus="25000"/>
+                <WithCenter Type="black-pearl" Bonus="50000"/>
+            </OnFlower>
+
+            <OnFlower Type="black-pearl" Score="1000000">
+                <WithCenter Type="bonus" Bonus="100000"/>
+                <WithCenter Type="eye" Bonus="250000"/>
+                <WithCenter Type="star" Bonus="500000"/>
+                <WithCenter Type="ruby" Bonus="1000000"/>
+            </OnFlower>
+        </Scoring>
+
+        <AI StartDelay="100" minDelay="92" maxDelay="152" 
+            DetinationProbability="25"            
+            BombDetectionProbabilityPct="20"
+            RandomMoveProbabilityPct="35" 
+            BombProbability="5 10 40"
+            FreezeProbability="5 10 45"
+            MoveCenterlineProbability="5 10 45"
+            RemoveColorProbability="5 10 45"
+            ControlSensitivity="0.0f"
+            IgnoreLinesProbabilityPct="60"
+            IgnoreFlowersProbabilityPct="80" 
+            />
+
+        <AI StartDelay="60" minDelay="52" maxDelay="85" 
+            DetinationProbability="50"
+            BombDetectionProbabilityPct="48"
+            RandomMoveProbabilityPct="16" 
+            BombProbability="25 40 30"
+            FreezeProbability="25 50 40"
+            MoveCenterlineProbability="25 50 40"
+            RemoveColorProbability="25 50 40"
+            ControlSensitivity="0.3f"
+            IgnoreLinesProbabilityPct="45"
+            IgnoreFlowersProbabilityPct="55" 
+            />
+
+        <AI StartDelay="50" minDelay="20" maxDelay="50" 
+            DetinationProbability="75"
+            BombDetectionProbabilityPct="80"
+            RandomMoveProbabilityPct="0" 
+            BombProbability="70 40 25"
+            FreezeProbability="70 40 25"
+            MoveCenterlineProbability="70 40 25"
+            RemoveColorProbability="70 40 25"
+            ControlSensitivity="0.6f"
+            IgnoreLinesProbabilityPct="0"
+            IgnoreFlowersProbabilityPct="15" 
+            />
+
+        <OnPlayerReset MoveCenterline="true" AllowMovePastCenter="false"/>
+        <!-- see also Scoring/@OnPlayerReset for the number of points this event yields -->
+
+        <Level ComboCount="100"  ScoreMultiplier="1.0" BonusProbability="7" MaxPower="1200">
+            <OracleDeck>
+                <Bomb Frequency="10" ColorID="0" MinFuse="2" TimingOffset="2">
+                    <OnExplode MoveLine="0" AllowMovePastCenter="f"/>
+                    <Fuse sender="16" receiver="13"/>
+                    <Fuse sender="16" receiver="11"/>
+                    <Fuse sender="16" receiver="8"/>
+                </Bomb>
+
+                <Freeze Frequency="10" ColorID="1">
+                    <GamepieceCount value="10"/>
+                    <GamepieceCount value="21"/>
+                    <GamepieceCount value="44"/>
+                </Freeze>
+
+                <Collapse Frequency="10" ColorID="2">
+                    <PctToRemove value="0.18"/>
+                    <PctToRemove value="0.30"/>
+                    <PctToRemove value="0.44"/>
+                </Collapse>
+
+                <MoveCenterline Frequency="10"  ColorID="3"/>
+
+                <Melt Frequency="0" Level1="5" Level2="10" Level3="15"/>
+                <Prism Frequency="0"/>
+                <Shuffle Frequency="0"/>
+                <Fade Frequency="0"/>
+                <ExtraLife Frequency="0"/>
+            </OracleDeck>
+        </Level>
+
+
+        <!--Level ColorCount="5" ComboCount="100"  ScoreMultiplier="4.0" BonusProbability="7">          
+            <OracleDeck>
+                <Bomb Frequency="4">
+                    <OnPass TimingOffset="-1" OffsetFrequency="1" MaxCount="10000"/>
+                    <Timing value="22"/>
+                    <Timing value="17"/>
+                    <Timing value="12"/>
+                </Bomb>
+                            
+                <Freeze Frequency="10">
+                    <GamepieceCount value="9"/>
+                    <GamepieceCount value="14"/>
+                    <GamepieceCount value="17"/>
+                </Freeze> 
+                
+                <Melt Frequency="0" Level1="5" Level2="10" Level3="15"/>
+                
+                <MoveCenterline Frequency="10"/>
+                <RemoveColor Frequency="10"/>
+                <Prism Frequency="0"/>
+                <Shuffle Frequency="0"/>
+                <Fade Frequency="0"/>
+                <ExtraLife Frequency="0"/>              
+            </OracleDeck>           
+        </Level>
+        
+        <Level ColorCount="6" ComboCount="100"  ScoreMultiplier="4.0" BonusProbability="7">         
+            <OracleDeck>
+                <Bomb Frequency="5">
+                    <OnPass TimingOffset="-1" OffsetFrequency="2" MaxCount="10000"/>
+                    <Timing value="19"/>
+                    <Timing value="14"/>
+                    <Timing value="9"/>
+                </Bomb>
+                            
+                <Freeze Frequency="10">
+                    <GamepieceCount value="11"/>
+                    <GamepieceCount value="16"/>
+                    <GamepieceCount value="19"/>
+                </Freeze> 
+                
+                <Melt Frequency="0" Level1="5" Level2="10" Level3="15"/>
+                
+                <MoveCenterline Frequency="10"/>
+                <RemoveColor Frequency="10"/>
+                <Prism Frequency="0"/>
+                <Shuffle Frequency="0"/>
+                <Fade Frequency="0"/>
+                <ExtraLife Frequency="0"/>              
+            </OracleDeck>           
+        </Level>        
+        
+        <Level ColorCount="7" ScoreMultiplier="4.0" BonusProbability="7">           
+            <OracleDeck>
+                <Bomb Frequency="6">
+                    <OnPass TimingOffset="-1" OffsetFrequency="2" MaxCount="10000"/>
+                    <Timing value="15"/>
+                    <Timing value="10"/>
+                    <Timing value="7"/>
+                </Bomb>
+                            
+                <Freeze Frequency="10">
+                    <GamepieceCount value="13"/>
+                    <GamepieceCount value="18"/>
+                    <GamepieceCount value="21"/>
+                </Freeze> 
+                
+                <Melt Frequency="0" Level1="5" Level2="10" Level3="15"/>
+                
+                <MoveCenterline Frequency="10"/>
+                <RemoveColor Frequency="10"/>
+                <Prism Frequency="0"/>
+                <Shuffle Frequency="0"/>
+                <Fade Frequency="0"/>
+                <ExtraLife Frequency="0"/>              
+            </OracleDeck>           
+        </Level-->
+
+
+    </Battle>
+
+</Hexic2Configuration>

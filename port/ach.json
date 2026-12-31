@@ -1,0 +1,110 @@
+[
+ {
+  "id": 1,
+  "label": "Human Superiority",
+  "desc": "Conquer the Expert computer opponent in Battle mode",
+  "un": "Conquer the Expert computer opponent in Battle mode",
+  "img": 1,
+  "score": 30,
+  "flags": 9
+ },
+ {
+  "id": 2,
+  "label": "Special Score",
+  "desc": "Make an Emerald and a Star in the same game (any game mode)",
+  "un": "Make an Emerald and a Star in the same game (any game mode)",
+  "img": 2,
+  "score": 5,
+  "flags": 12
+ },
+ {
+  "id": 3,
+  "label": "Playing the Field",
+  "desc": "Complete a game in each game mode (Marathon, Timed, Survival, Battle)",
+  "un": "Complete a game in each game mode (Marathon, Timed, Survival, Battle)",
+  "img": 3,
+  "score": 5,
+  "flags": 9
+ },
+ {
+  "id": 4,
+  "label": "Top Off the Tank",
+  "desc": "Fully charge each attack energy well in a single Battle (local or Xbox Live)",
+  "un": "Fully charge each attack energy well in a single Battle (local or Xbox Live)",
+  "img": 4,
+  "score": 5,
+  "flags": 12
+ },
+ {
+  "id": 5,
+  "label": "Hot Potato",
+  "desc": "Defuse a single one of your opponent's bombs three times (Battle mode, local or Xbox Live)",
+  "un": "Defuse a single one of your opponent's bombs three times (Battle mode, local or Xbox Live)",
+  "img": 5,
+  "score": 10,
+  "flags": 12
+ },
+ {
+  "id": 6,
+  "label": "Show No Mercy",
+  "desc": "Use every type of attack in a single Battle (local or Xbox Live)",
+  "un": "Use every type of attack in a single Battle (local or Xbox Live)",
+  "img": 6,
+  "score": 10,
+  "flags": 12
+ },
+ {
+  "id": 7,
+  "label": "Battle Tested",
+  "desc": "Beat the computer in Battle mode on any difficulty level",
+  "un": "Beat the computer in Battle mode on any difficulty level",
+  "img": 7,
+  "score": 10,
+  "flags": 9
+ },
+ {
+  "id": 8,
+  "label": "She's Gonna Blow!",
+  "desc": "Create a chain reaction explosion of three or more special pieces (any game mode)",
+  "un": "Create a chain reaction explosion of three or more special pieces (any game mode)\r\n",
+  "img": 8,
+  "score": 15,
+  "flags": 12
+ },
+ {
+  "id": 9,
+  "label": "Really Special",
+  "desc": "Make a Ruby",
+  "un": "Make a Ruby",
+  "img": 9,
+  "score": 20,
+  "flags": 12
+ },
+ {
+  "id": 10,
+  "label": "Ten Down",
+  "desc": "Win ten Xbox Live Ranked matches",
+  "un": "Win ten Xbox Live Ranked matches",
+  "img": 10,
+  "score": 25,
+  "flags": 9
+ },
+ {
+  "id": 11,
+  "label": "So Special it Hurts",
+  "desc": "Make a Black Pearl",
+  "un": "Make a Black Pearl",
+  "img": 11,
+  "score": 25,
+  "flags": 12
+ },
+ {
+  "id": 12,
+  "label": "Marathon Master",
+  "desc": "Beat Marathon mode by making a cluster, line or flower of Black Pearls",
+  "un": "Beat Marathon mode by making a cluster, line or flower of Black Pearls",
+  "img": 12,
+  "score": 40,
+  "flags": 9
+ }
+]

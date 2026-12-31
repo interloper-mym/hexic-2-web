@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HexicSoundEffects DetachDelay="3" GamepieceExplodeDelay="3">
+    <SoundEffect name="sfxCarbonatedLogo" file="sfxCarbonatedLogo"/>
+
+    <SoundEffect name="sfxNewLevel" file="sfxLevelUp"/>
+    <SoundEffect name="sfxCursorMove" file="sfxCursorMove"/>
+    <SoundEffect name="sfxEndFalling" file="sfxPieceLanding"/>
+    <SoundEffect name="sfxCountEmptyCell" file="sfxCountEmptyCell"/>
+
+    <SoundEffect name="sfxDeniedRotation" file="sfxDeniedRotation"/>
+
+    <SoundEffect name="sfxLockGamepiece" file="sfxLockGamepiece"/>
+
+    <SoundEffect name="sfxCenterlineMove" file=""/>
+
+    <SoundEffect name="sfxFlower" file="sfxStar"/>
+    <SoundEffect name="sfxLine" file="sfxMagicEye"/>
+
+    <SoundEffect name="sfxCombo" file="sfxCombo_03" volume="0.7"/>
+    <SoundEffect name="sfxComboWithBonus" file=""/>
+    <SoundEffect name="sfxBonusCombo" file=""/>
+    <SoundEffect name="sfxMagicEyeCombo" file="sfxMagicEyeCombo"/>
+    <SoundEffect name="sfxStarCombo" file="sfxStarCombo"/>
+    <SoundEffect name="sfxRubyCombo" file="sfxRubyCombo"/>
+    <SoundEffect name="sfxBlackPearlCombo" file="sfxBlackPearlCombo"/>
+
+    <SoundEffect name="sfxCreateMagicEye" file="sfxMagicEye"/>
+    <SoundEffect name="sfxCreateStar" file="sfxStar"/>
+    <SoundEffect name="sfxCreateRuby" file="sfxRuby"/>
+    <SoundEffect name="sfxCreateBlackPearl" file="sfxBlackPearl"/>
+
+    <SoundEffect name="sfxBombExplode" file="sfxBombExplode"/>
+    <SoundEffect name="sfxBombRemove" file="sfxBombRemove"/>
+    <SoundEffect name="sfxBombTick" file="sfxBombTicking_03c"/>
+    <SoundEffect name="sfxBombWarn" file="sfxBombTicking_03c"/>
+
+    <SoundEffect name="sfxRotate" file="sfxRotate"/>
+    <SoundEffect name="sfxMagicEyeRotate" file="sfxMagicEyeFlip"/>
+    <SoundEffect name="sfxStarRotate" file="sfxStarRotate"/>
+    <SoundEffect name="sfxRubyRotate" file="sfxRubyRotate"/>
+    <SoundEffect name="sfxBlackPearlRotate" file="sfxBlackPearlRotate"/>
+
+    <SoundEffect name="sfxExplosion" file="sfxExplosion"/>
+    <SoundEffect name="sfxGamepieceExplode0" file="sfxExplosion_21"/>
+    <SoundEffect name="sfxGamepieceExplode1" file="sfxExplosion_23"/>
+    <SoundEffect name="sfxGamepieceExplode2" file="sfxExplosion_24"/>
+    <SoundEffect name="sfxGamepieceExplode3" file="sfxExplosion_25"/>
+    <SoundEffect name="sfxGamepieceExplode4" file="sfxExplosion_26"/>
+    <SoundEffect name="sfxGamepieceExplode5" file="sfxExplosion_27"/>
+    <SoundEffect name="sfxGamepieceExplode6" file="sfxExplosion_28"/>
+    <SoundEffect name="sfxGamepieceExplode7" file="sfxExplosion_29"/>
+    <SoundEffect name="sfxGamepieceExplode8" file="sfxExplosion_30"/>
+    <SoundEffect name="sfxGamepieceExplode9" file="sfxExplosion_31"/>
+
+    <SoundEffect name="sfxMagicEyeExplode" file="sfxMagicEyeExplode"/>
+    <SoundEffect name="sfxStarExplode" file="sfxStarExplode"/>
+    <SoundEffect name="sfxRubyExplode" file="sfxExplosion_24" />
+    <SoundEffect name="sfxBlackPearlExplode" file="sfxExplosion_28"/>
+
+    <SoundEffect name="sfxBombAttack" file="sfxBombAttack"/>
+    <SoundEffect name="sfxLinePushAttack" file="sfxSlide"/>
+    <SoundEffect name="sfxClearAttack" file="sfxClearAttack24OneShot"/>
+    <SoundEffect name="sfxLockAttack" file="sfxLockAttack_B"/>
+
+    <SoundEffect name="sfxFullPowerMeter" file="sfxLockAttack"/>
+
+    <SoundEffect name="sfxDeniedAttack" file="sfxDeniedAttack"/>
+    <SoundEffect name="sfxTimeWarning" file="sfxTimeWarning"/>
+
+    <SoundEffect name="sfxOracleChange" file="sfxOracleChange" volume="0.4"/>
+    <SoundEffect name="sfxWellLevelRotate" file="sfxWellLevelRotate" volume="0.6"/>
+
+    <SoundEffect name="sfxMenuCursorMove" file="sfxMenuCursorMove"/>
+    <SoundEffect name="sfxMenuSlide" file="sfxMenuSlide" volume="1.0"/>
+    <SoundEffect name="sfxMenuSlideBack" file="sfxMenuSlide" volume="0.7"/>
+
+    <SoundEffect name="sfxDetach00" file="sfxDetach_01" volume="0.5"/>
+    <SoundEffect name="sfxDetach01" file="sfxDetach_02" volume="0.5"/>
+    <SoundEffect name="sfxDetach02" file="sfxDetach_03" volume="0.5"/>
+    <SoundEffect name="sfxDetach03" file="sfxDetach_04" volume="0.5"/>
+    <SoundEffect name="sfxDetach04" file="sfxDetach_05" volume="0.5"/>
+    <SoundEffect name="sfxDetach05" file="sfxDetach_06" volume="0.5"/>
+    <SoundEffect name="sfxDetach06" file="sfxDetach_07" volume="0.5"/>
+    <SoundEffect name="sfxDetach07" file="sfxDetach_08" volume="0.5"/>
+    <SoundEffect name="sfxDetach08" file="sfxDetach_09" volume="0.5"/>
+    <SoundEffect name="sfxDetach09" file="sfxDetach_10" volume="0.5"/>
+    <SoundEffect name="sfxDetach10" file="sfxDetach_11" volume="0.5"/>
+    <SoundEffect name="sfxDetach11" file="sfxDetach_12" volume="0.5"/>
+    <SoundEffect name="sfxDetach12" file="sfxDetach_13" volume="0.5"/>
+
+
+    <SoundEffect name="sfxLifeMeterExplode" file="sfxRaceMeterExplode"/>
+    <SoundEffect name="sfxSpecialGamepieceActivate" file="sfxFlapServo_01b" volume="0.18"/>
+    <SoundEffect name="sfxSpecialGamepieceDeactivate" file="sfxFlapServo_01b" volume="0.1"/>
+
+</HexicSoundEffects>
