@@ -1,41 +1,53 @@
 # Hexic 2 for the web
 
-Tools that turn your own copy of Hexic 2 (Xbox 360, XBLA) into one HTML file that runs in a browser.
+Hexic 2 (Xbox 360, XBLA) running in a web browser, from a single HTML file.
 
-This is a port, not a remake. The original PowerPC game code is recompiled to WebAssembly, and this repo supplies what the console did around it: system calls, graphics, sound, input and online play.
+This is a port, not a remake. The original PowerPC game code is recompiled to WebAssembly, and this project supplies what the console did around it: system calls, graphics, sound, input and online play.
 
-**Keep this repo private.** It holds the finished game (`Hexic 2.html`) and the original game files, art, sound and music, which belong to their owners. To play, download `Hexic 2.html` and open it in a browser.
+| Marathon | Online Battle |
+| --- | --- |
+| ![Marathon mode](docs/marathon.jpg) | ![Online Battle](docs/battle.jpg) |
 
-## What the port adds
+## Features
 
+- All the original modes: Marathon, Timed, Survival and Battle
 - Mouse, keyboard, controller and touch
 - Online Battle: play a stranger, play a friend with a room code, or play Ranked
 - Local Battle on one keyboard
-- Online leaderboard
-- Player photo card, save files, picture settings, your own songs
-- Debug menu: type `mym` in the game
+- Online leaderboard and achievements
+- Player photo card, save files, picture settings, and your own songs
+- A hidden debug menu
 
-Online Battle connects the two players directly. Each player can see the other's IP address. There is no relay server, so some strict networks may not connect. It has been tested with two copies on one PC, not yet between two homes.
+## Controls
 
-## Files
+| Action | Mouse | Keyboard | Xbox controller |
+| --- | --- | --- | --- |
+| Move | Point | Arrows or WASD | Left stick or D-pad |
+| Turn right | Left click | Space or Enter | A |
+| Turn left | Right click | Z or Q | X |
+| Blow up a star | Hold left click | Hold B | Hold B |
+| Pause | Pause button | Esc | Start |
 
-| Path | What it is |
-| --- | --- |
-| `port/recomp.js`, `funcs.js`, `dec.js` | PowerPC to WebAssembly recompiler |
-| `port/kernel.js` | Xbox 360 system calls |
-| `port/cp.js`, `gl.js`, `shader.js` | Graphics: command reader, WebGL2, shader translator |
-| `port/xma.js`, `host.js` | Sound, timing, input |
-| `port/net.js`, `lb.js` | Online matches and leaderboard |
-| `port/link.js` | Reads the running game's memory, for the mouse and debug menu |
-| `port/app.js`, `app.html`, `shell.html` | The page around the game |
-| `port/pack.js`, `build.js` | Pack the data and write the HTML file |
-| `port/cdp.js`, `t.js`, `*.inc` | Test helpers (headless Edge) |
-| `tools/`, `re/` | Scripts that read the game's file formats |
-| `hexic2_leaderboard.sql` | Leaderboard tables and functions for Supabase |
+You can change the keys and controller buttons in Extras, Settings, Buttons.
+
+## Legal
+
+You need your own copy of Hexic 2. Hexic 2 was made by Carbonated Games and published by Microsoft, and its code, art, sound and music belong to their owners. This is a fan project and is not connected to them.
 
 ## Building
 
-All inputs are included, so with Node.js you can rebuild the game from the repo folder:
+You need Node.js and Python 3. The sound scripts use the `aud` module that comes with Blender. The addresses in the code are for the base game, without a title update.
+
+These are working tools, not a one-click build. First, get these files ready from your own copy:
+
+1. Unpack the XBLA package: `python tools/stfs.py <package> x`
+2. Put the decrypted, decompressed game image at `re/hexic2.pe`.
+3. In `re/`, run `python find.py`. It writes `pdata.json`.
+4. Convert the music and sounds in `x/Media/Audio` to MP3 files in `aud/`, using `tools/conv.py` or `tools/full.py`.
+5. Run `node port/pals.js`, and put the achievement list in `port/ach.json`.
+6. Add your own music: `port/song.mp3`, and `0.mp3` to `7.mp3` in `hd/mus/`.
+
+Then build:
 
 ```
 node port/recomp.js port/game.wasm
@@ -43,12 +55,33 @@ node port/pack.js
 node port/build.js hexic2.html
 ```
 
-Only run the first two again if you change the recompiler or the game data. The addresses in the code are for the base game, without a title update.
+Open `hexic2.html` in a browser to play. It is developed and tested in Microsoft Edge.
 
-To use your own leaderboard, run `hexic2_leaderboard.sql` in a Supabase project, then change `SB` and `SBKEY` in `port/app.js`. Only use the publishable key there, never a secret key.
+### Your own leaderboard
+
+Run `hexic2_leaderboard.sql` in a Supabase project, then change `SB` and `SBKEY` in `port/app.js`. Only use the publishable key there, never a secret key.
+
+## How it works
+
+| Path | What it does |
+| --- | --- |
+| `port/recomp.js`, `funcs.js`, `dec.js` | Recompiles PowerPC code to WebAssembly |
+| `port/kernel.js` | Stands in for the Xbox 360 system |
+| `port/cp.js`, `gl.js`, `shader.js` | Draws the graphics with WebGL2 and translates the shaders |
+| `port/xma.js`, `host.js` | Sound, timing and input |
+| `port/net.js`, `lb.js` | Online matches and leaderboard |
+| `port/link.js` | Reads the running game's memory, for the mouse and debug menu |
+| `port/app.js`, `app.html`, `shell.html` | The page around the game |
+| `port/pack.js`, `build.js` | Packs the data and writes the HTML file |
+| `tools/`, `re/` | Reads the game's file formats |
+
+## Known limits
+
+- Online Battle connects the two players directly, so each can see the other's IP address.
+- There is no relay server, so some strict networks may not connect.
+- Online play has been tested with two copies on one PC, not yet between two homes.
 
 ## Credits
 
-Port by mym. Hexic 2 was made by Carbonated Games and published by Microsoft. This project is not connected to them.
-
-[hexic2-nx](https://github.com/ChanseyIsTheBest/hexic2-nx) by ChanseyIsTheBest was a reference.
+- Port by mym
+- [hexic2-nx](https://github.com/ChanseyIsTheBest/hexic2-nx) by ChanseyIsTheBest was a reference
