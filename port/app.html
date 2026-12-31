@@ -1,14 +1,22 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>Hexic 2</title>
-<script>// Pages opened straight from Drive or Dropbox on a Chromebook (externalfile:) get no storage from the browser.
-// Then this stands in for localStorage and sessionStorage. It lives in window.name, so it lasts as long as the tab, reloads too.
-(()=>{const TAG='portsave1:',M={};let kept={};try{if(name.startsWith(TAG))kept=JSON.parse(name.slice(TAG.length))}catch(e){}
+<script>// Some pages get no browser storage (opened straight from Drive or Dropbox on a Chromebook), or storage that is full.
+// Then this stands in for localStorage and sessionStorage: what the browser refuses is kept in window.name, which lasts
+// as long as the tab, reloads too, and in IndexedDB where that works.
+(()=>{const TAG='portsave1:',M={},T='~portsave',KIND='localStorage';let kept={},tiny=true;try{if(name.startsWith(TAG))kept=JSON.parse(name.slice(TAG.length))}catch(e){}
 const keep=()=>{const o={};for(const k in M)o[k]=Object.fromEntries(M[k]);try{name=TAG+JSON.stringify(o)}catch(e){}};
-for(const kind of['localStorage','sessionStorage']){try{if(window[kind]){window[kind].length;continue}}catch(e){}
-const m=M[kind]=new Map(Object.entries(kept[kind]||{}));
-const api={getItem:k=>m.has(k=String(k))?m.get(k):null,setItem(k,v){k=String(k);v=String(v);let n=k.length+v.length;for(const[a,b]of m)if(a!==k)n+=a.length+b.length;if(n>4e7)throw new DOMException('Storage is full','QuotaExceededError');m.set(k,v);keep()},removeItem(k){if(m.delete(String(k)))keep()},clear(){m.clear();keep()},key:i=>[...m.keys()][i]??null};
-const P=new Proxy(api,{get:(t,k)=>k==='length'?m.size:k in t?t[k]:typeof k==='string'&&m.has(k)?m.get(k):undefined,set:(t,k,v)=>(t.setItem(k,v),true),deleteProperty:(t,k)=>(t.removeItem(k),true),has:(t,k)=>k in t||m.has(k),ownKeys:()=>[...m.keys()],getOwnPropertyDescriptor:(t,k)=>m.has(k)?{value:m.get(k),writable:true,enumerable:true,configurable:true}:undefined});
-Object.defineProperty(window,kind,{value:P,configurable:true});if(kind==='localStorage')window.savesInTab=true}})();
+const room=(s,n)=>{try{s.setItem(T,'x'.repeat(n));s.removeItem(T);return true}catch(e){try{s.removeItem(T)}catch(x){}return false}};
+let dbOk=false;try{try{localStorage.length}catch(e){indexedDB.open('portsave',1).onupgradeneeded=e=>e.target.result.createObjectStore('kv')}dbOk=true;indexedDB.databases().then(l=>{if(M[KIND]||l.some(d=>d.name==='portsave'))load()},()=>{})}catch(e){}
+const db=(mode,f)=>new Promise((ok,no)=>{const q=indexedDB.open('portsave',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onerror=()=>no(q.error);q.onsuccess=()=>{const t=q.result.transaction('kv',mode),r=f(t.objectStore('kv'));t.oncomplete=()=>{q.result.close();ok(r)};t.onerror=t.onabort=()=>{q.result.close();no(t.error)}}});
+const disk=(k,v)=>{if(dbOk)db('readwrite',s=>v===null?s.delete(k):s.put(v,k)).catch(()=>{})},touched=new Set;
+const load=()=>db('readonly',s=>[s.getAllKeys(),s.getAll()]).then(([a,b])=>a.result.forEach((k,i)=>{if(touched.has(k)||M[KIND]&&M[KIND].has(k))return;try{localStorage.setItem(k,b.result[i]);if(!M[KIND])disk(k,null)}catch(e){}})).catch(()=>{});
+for(const kind of[KIND,'sessionStorage']){let real=null;try{real=window[kind];real&&real.length}catch(e){real=null}
+const old=Object.entries(kept[kind]||{});if(real&&!old.length&&room(real,1e6))continue;const small=!!real&&room(real,1);
+const m=M[kind]=new Map(old),mine=kind===KIND;const names=()=>real?[...new Set([...Object.keys(real),...m.keys()])]:[...m.keys()];
+const api={getItem:k=>m.has(k=String(k))?m.get(k):real?real.getItem(k):null,setItem(k,v){k=String(k);v=String(v);if(mine)touched.add(k);if(real)try{real.setItem(k,v);if(m.delete(k)){keep();if(mine)disk(k,null)}return}catch(e){}let n=k.length+v.length;for(const[a,b]of m)if(a!==k)n+=a.length+b.length;if(n>4e7)throw new DOMException('Storage is full','QuotaExceededError');m.set(k,v);keep();if(mine)disk(k,v)},removeItem(k){k=String(k);if(mine)touched.add(k);if(real)real.removeItem(k);if(m.delete(k)){keep();if(mine)disk(k,null)}},clear(){names().forEach(k=>api.removeItem(k))},key:i=>names()[i]??null};
+Object.keys(api).forEach(k=>Object.defineProperty(api,k,{enumerable:false,configurable:true,writable:false}));
+const P=new Proxy(api,{get:(t,k)=>k==='length'?names().length:k in t?t[k]:typeof k==='string'?t.getItem(k)??undefined:undefined,set:(t,k,v)=>(t.setItem(k,v),true),deleteProperty:(t,k)=>(t.removeItem(k),true),has:(t,k)=>k in t||t.getItem(String(k))!==null,ownKeys:names,getOwnPropertyDescriptor:(t,k)=>typeof k==='string'&&t.getItem(k)!==null?{value:t.getItem(k),writable:true,enumerable:true,configurable:true}:undefined});
+Object.defineProperty(window,kind,{value:P,configurable:true});if(mine&&!small&&!dbOk)window.savesInTab=true}})();
 </script>
 <style>
 /*BASECSS*/
